@@ -1,10 +1,13 @@
 using System.ComponentModel.DataAnnotations;
+using System.Text.Json.Serialization;
 
 namespace DiGi.PostgreSQL.Table.Classes
 {
     /// <summary>
     /// Represents a single sort instruction for an ordered read: a database column and its direction.
+    /// <para>Bound strictly from JSON: a member the type does not declare (such as <c>desc</c>) is refused rather than sorting ascending.</para>
     /// </summary>
+    [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
     public class SortCondition
     {
         /// <summary>

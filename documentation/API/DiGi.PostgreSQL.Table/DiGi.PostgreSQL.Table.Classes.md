@@ -281,6 +281,8 @@ public string? UniqueId { get; set; }
 
 Represents a single comparison filter condition on a database column\.
 
+Bound strictly from JSON: a member the type does not declare (such as `operator` for `filterOperator`) is refused, and so is a condition without `filterOperator`. Dropped silently, either one compared for equality - the enum's zero value - and a wrong count answered 200.
+
 ```csharp
 public class FilterCondition
 ```
@@ -308,6 +310,8 @@ public string? ColumnUniqueId { get; set; }
 ## FilterCondition\.FilterOperator Property
 
 Gets or sets the comparison operator to apply\.
+
+Required in JSON: `[Required]` alone is always satisfied by a non-nullable enum, so an omitted operator would bind [Equals](DiGi.PostgreSQL.Table.Enums.md#DiGi.PostgreSQL.Table.Enums.FilterOperator.Equals 'DiGi\.PostgreSQL\.Table\.Enums\.FilterOperator\.Equals').
 
 ```csharp
 public DiGi.PostgreSQL.Table.Enums.FilterOperator FilterOperator { get; set; }
@@ -338,6 +342,8 @@ public object? Value { get; set; }
 ## FilterGroup Class
 
 Represents a group of filter conditions and sub\-groups combined by a logical operator\.
+
+Bound strictly from JSON: a member the type does not declare (such as `conditions`) is refused rather than leaving the group empty, which would match the whole scope.
 
 ```csharp
 public class FilterGroup
@@ -794,6 +800,8 @@ A string representing the numeric value in the parametric format\.
 ## SortCondition Class
 
 Represents a single sort instruction for an ordered read: a database column and its direction\.
+
+Bound strictly from JSON: a member the type does not declare (such as `desc`) is refused rather than sorting ascending.
 
 ```csharp
 public class SortCondition
