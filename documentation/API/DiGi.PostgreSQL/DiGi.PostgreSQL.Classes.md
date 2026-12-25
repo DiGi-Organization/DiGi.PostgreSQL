@@ -203,7 +203,7 @@ public string? Username { get; set; }
 
 ## ConnectionData\.GetDefault\(\) Method
 
-Creates a new [ConnectionData](DiGi.PostgreSQL.Classes.md#DiGi.PostgreSQL.Classes.ConnectionData 'DiGi\.PostgreSQL\.Classes\.ConnectionData') instance with default settings, using the current host and credentials but resetting the database and port\.
+Creates a new [ConnectionData](DiGi.PostgreSQL.Classes.md#DiGi.PostgreSQL.Classes.ConnectionData 'DiGi\.PostgreSQL\.Classes\.ConnectionData') instance for the same server, keeping the host, port and credentials and naming no database\.
 
 ```csharp
 public DiGi.PostgreSQL.Classes.ConnectionData GetDefault();
@@ -211,7 +211,7 @@ public DiGi.PostgreSQL.Classes.ConnectionData GetDefault();
 
 #### Returns
 [ConnectionData](DiGi.PostgreSQL.Classes.md#DiGi.PostgreSQL.Classes.ConnectionData 'DiGi\.PostgreSQL\.Classes\.ConnectionData')  
-A [ConnectionData](DiGi.PostgreSQL.Classes.md#DiGi.PostgreSQL.Classes.ConnectionData 'DiGi\.PostgreSQL\.Classes\.ConnectionData') object initialized with default values\.
+A [ConnectionData](DiGi.PostgreSQL.Classes.md#DiGi.PostgreSQL.Classes.ConnectionData 'DiGi\.PostgreSQL\.Classes\.ConnectionData') object without a database and with the default pool settings\.
 
 <a name='DiGi.PostgreSQL.Classes.ConnectionData.ToString()'></a>
 

@@ -149,12 +149,12 @@ namespace DiGi.PostgreSQL.Classes
         }
 
         /// <summary>
-        /// Creates a new <see cref="ConnectionData"/> instance with default settings, using the current host and credentials but resetting the database and port.
+        /// Creates a new <see cref="ConnectionData"/> instance for the same server, keeping the host, port and credentials and naming no database.
         /// </summary>
-        /// <returns>A <see cref="ConnectionData"/> object initialized with default values.</returns>
+        /// <returns>A <see cref="ConnectionData"/> object without a database and with the default pool settings.</returns>
         public ConnectionData GetDefault()
         {
-            return new ConnectionData(Host, Username, Password, null, 5432);
+            return new ConnectionData(Host, Username, Password, null, Port);
         }
     }
 }
